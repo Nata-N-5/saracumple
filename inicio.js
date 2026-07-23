@@ -2,6 +2,8 @@ const capaDestellos = document.getElementById('destellos');
 const lienzo = document.getElementById('confetti');
 const pincel = lienzo.getContext('2d');
 const confeti = [];
+const sonidoGlitter = new Audio(encodeURI('Glitter Sound Effect for Music or Editing - ASGARLI.mp3'));
+sonidoGlitter.preload = 'auto';
 
 for (let i = 0; i < 34; i++) {
   const brillo = document.createElement('i');
@@ -39,6 +41,8 @@ function animarConfeti() {
 document.getElementById('iniciar').addEventListener('click', (evento) => {
   evento.preventDefault();
   const destino = evento.currentTarget.href;
+  sonidoGlitter.currentTime = 0;
+  sonidoGlitter.play().catch(() => {});
   lanzarConfeti();
   setTimeout(() => { window.location.href = destino; }, 700);
 });

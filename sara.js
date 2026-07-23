@@ -43,6 +43,10 @@ const gltfLoader = new GLTFLoader();
 const turtles = [];
 const sonidoCelebracion = new Audio(encodeURI('Children Yay Sound Effect (HD) - Joe The Sound Effect Maker.mp3'));
 sonidoCelebracion.preload = 'auto';
+const musicaEscena = new Audio(encodeURI('Keyboard Cat! - THE ORIGINAL! - Keyboard Cat!.mp3'));
+musicaEscena.loop = true;
+musicaEscena.preload = 'auto';
+musicaEscena.play().catch(() => {});
 
 
 //Cargar el modelo GLB
@@ -252,6 +256,8 @@ function mostrarDestellosFinales() {
 document.getElementById('soplar').addEventListener('click', () => {
     if (velaApagada) return;
     velaApagada = true;
+    musicaEscena.pause();
+    musicaEscena.currentTime = 0;
     sonidoCelebracion.currentTime = 0;
     sonidoCelebracion.play().catch(() => {});
     inicioHumo = performance.now();
