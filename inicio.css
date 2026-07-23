@@ -15,7 +15,7 @@ strong { display: block; margin-top: 4px; color: #e68d96; font: 700 clamp(29px, 
 #iniciar b { font-family: Arial, sans-serif; font-size: .6em; }
 #destellos, #confetti { position: fixed; inset: 0; pointer-events: none; }
 #destellos { z-index: 0; overflow: hidden; }
-.destello { position: absolute; width: 52px; height: 52px; background: center / contain no-repeat url('texturas/glow.png'); filter: brightness(1.55) saturate(.8); animation: destellar var(--duracion) ease-in-out infinite; animation-delay: var(--retraso); }
+.destello { position: absolute; width: 52px; height: 52px; background: center / contain no-repeat url('texturas/flash-light-effect-free-png.png'); filter: brightness(1.35) saturate(.8); animation: destellar var(--duracion) ease-in-out infinite; animation-delay: var(--retraso); }
 @keyframes destellar { 0%, 100% { opacity: .05; transform: scale(.22) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
 #confetti { z-index: 5; }
 @media (max-width: 600px) { .portada::after { inset: 10px; border-radius: 25px; } .mensaje { padding-top: 12px; } #iniciar { margin-top: 28px; } }

@@ -40,6 +40,9 @@ const path = '/espacio/';
 
 
 const gltfLoader = new GLTFLoader();
+const turtles = [];
+const sonidoCelebracion = new Audio(encodeURI('Children Yay Sound Effect (HD) - Joe The Sound Effect Maker.mp3'));
+sonidoCelebracion.preload = 'auto';
 
 
 //Cargar el modelo GLB
@@ -72,7 +75,7 @@ gltfLoader.load('turtle.glb', function (gltf) {
     model.scale.set(9, 9, 9);
     model.position.set(20, -3, 8);
    model.rotation.y=74.5;
-    
+    turtles.push(model);
     scene.add(model); // Agregar solo una vez
 }, undefined, function (error) {
     console.error('Error al cargar el modelo:', error);
@@ -83,7 +86,7 @@ gltfLoader.load('turtle.glb', function (gltf) {
     model.scale.set(9, 9, 9);
     model.position.set(-20, -3, 8);
    model.rotation.y=-74.5;
-    
+    turtles.push(model);
     scene.add(model); // Agregar solo una vez
 }, undefined, function (error) {
     console.error('Error al cargar el modelo:', error);
@@ -156,7 +159,7 @@ for (let i = 0; i < particleCount; i++) resetParticle(i, true);
 fireGeometry.setAttribute('position', new THREE.BufferAttribute(firePositions, 3));
 fireGeometry.setAttribute('color', new THREE.BufferAttribute(fireColors, 3));
 
-const glowTexture = new THREE.TextureLoader().load('texturas/glow.png');
+const glowTexture = new THREE.TextureLoader().load('texturas/flash-light-effect-free-png.png');
 const fireMaterial = new THREE.PointsMaterial({
     map: glowTexture,
     vertexColors: true,
@@ -233,9 +236,24 @@ function animarConfeti() {
     }
 }
 
+function mostrarDestellosFinales() {
+    const contenedor = document.getElementById('destellos-final');
+    for (let i = 0; i < 28; i++) {
+        const destello = document.createElement('i');
+        destello.className = 'destello-final';
+        destello.style.left = `${5 + Math.random() * 90}%`;
+        destello.style.top = `${8 + Math.random() * 82}%`;
+        destello.style.setProperty('--duracion', `${1.3 + Math.random() * 2.5}s`);
+        destello.style.setProperty('--retraso', `${-Math.random() * 2.5}s`);
+        contenedor.appendChild(destello);
+    }
+}
+
 document.getElementById('soplar').addEventListener('click', () => {
     if (velaApagada) return;
     velaApagada = true;
+    sonidoCelebracion.currentTime = 0;
+    sonidoCelebracion.play().catch(() => {});
     inicioHumo = performance.now();
     fireMaterial.blending = THREE.NormalBlending;
     fireMaterial.opacity = 0.55;
@@ -252,6 +270,7 @@ document.getElementById('soplar').addEventListener('click', () => {
     fireGeometry.attributes.color.needsUpdate = true;
     document.getElementById('soplar').style.display = 'none';
     document.getElementById('feliz').classList.add('visible');
+    mostrarDestellosFinales();
     lanzarConfeti();
 });
 
@@ -284,6 +303,11 @@ camera.position.y = 10;
 function animate() {
 
 	renderer.render( scene, camera );
+    if (velaApagada) {
+        turtles.forEach((turtle) => {
+            turtle.rotation.y += 0.012;
+        });
+    }
     const positions = fire.geometry.attributes.position.array;
 
 for (let i = 0; i < particleCount; i++) {
@@ -315,4 +339,3 @@ if (velaApagada) {
 animarConfeti();
 
 }
-

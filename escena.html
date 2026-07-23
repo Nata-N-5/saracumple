@@ -10,13 +10,16 @@
       #celebracion { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
       #soplar { position: fixed; z-index: 4; left: 50%; bottom: 32px; transform: translateX(-50%); border: 2px solid #fff5d5; border-radius: 999px; padding: 16px 30px; color: white; background: linear-gradient(135deg, #e58999, #879947); font: 700 20px Georgia, serif; cursor: pointer; box-shadow: 0 8px 24px #0008, 0 0 16px #fff8; }
       #soplar:hover { transform: translateX(-50%) scale(1.05); }
-      #feliz { opacity: 0; transform: scale(.6); color: #fffdf0; text-align: center; font: clamp(52px, 9vw, 124px)/1 'Brush Script MT', 'Segoe Script', cursive; text-shadow: 0 3px 0 #d87e90, 0 9px 25px #000b, 0 0 18px #ffffbc; transition: opacity .45s, transform .6s cubic-bezier(.2,.9,.2,1.2); }
+      #feliz { position: relative; z-index: 1; opacity: 0; transform: scale(.6); color: #fffdf0; text-align: center; font: clamp(52px, 9vw, 124px)/1 'Brush Script MT', 'Segoe Script', cursive; text-shadow: 0 3px 0 #d87e90, 0 9px 25px #000b, 0 0 18px #ffffbc; transition: opacity .45s, transform .6s cubic-bezier(.2,.9,.2,1.2); }
       #feliz.visible { opacity: 1; transform: scale(1); }
+      #destellos-final { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+      .destello-final { position: absolute; width: 72px; height: 72px; background: center / contain no-repeat url('texturas/flash-light-effect-free-png.png'); filter: brightness(1.5); animation: destello-final var(--duracion) ease-in-out infinite; animation-delay: var(--retraso); }
+      @keyframes destello-final { 0%, 100% { opacity: .05; transform: scale(.2) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(35deg); } }
     </style>
   </head>
   <body>
     <canvas id="confetti"></canvas>
-    <div id="celebracion"><div id="feliz">¡Feliz cumple, Sara! :D</div></div>
+    <div id="celebracion"><div id="destellos-final" aria-hidden="true"></div><div id="feliz">¡Feliz cumple, Sara! :D</div></div>
     <button id="soplar" type="button">💨 Soplar vela</button>
     <script type="importmap">
       { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@v0.149.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.149.0/examples/jsm/" } }
